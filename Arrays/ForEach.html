@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ForEach loop</title>
+</head>
+<body>
+
+    <!-- syntax  -->
+
+    The main reason we use functions inside forEach is because forEach is designed to execute a function on each element of an array.
+    <br><br><br>
+    arrayName.forEach(function(element, index, array) {
+                        // do something with element
+                });
+                <br><br>
+    Here’s why we need a function:
+
+    forEach doesn’t know what you want to do with each element.
+
+    By passing a function (callback), you tell forEach the action to perform for every item.
+
+    JavaScript calls that function automatically for each element.
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <script>
+        
+
+        let results = [88,90,69];
+
+        results.forEach(function(n){
+            console.log(n);
+        });
+
+
+
+        let item =['science','maths','physics'];
+
+        item.forEach((items,index)=>{ // passing multiple paramaters must close properly (a,b) and a,b error
+            console.log(index,items);
+        })
+
+        let numbers = [1,2,3,4,5];
+        let sum=0;
+        numbers.forEach(k =>{
+            sum=sum+k;
+        })
+        console.log(sum);
+
+
+
+        // let arr1 = ['kishore','ram','rahul','ram'];
+
+        // arr1.forEach((value,index)=>{
+        //     console.log(index,value);
+        // });
+
+
+
+
+
+    </script>
+</body>
+</html>

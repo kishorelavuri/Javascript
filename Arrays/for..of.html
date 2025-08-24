@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    It doesn’t need a callback function.
+
+    It allows break and continue, unlike forEach.
+
+    It’s more readable for iterating arrays directly. <br>
+
+    🔹 Syntax of for...of
+    <br><br>
+    <b>
+
+        for (const element of array) { <br>
+        // do something with element
+        <br> }
+    </b>
+    <br><br><br>
+    🔹 Step-by-step Example
+    <br><br>
+
+    <b>
+
+        let arr = [10, 20, 30];
+        <br><br>
+        for (let value of arr) {
+        console.log(value);
+        }
+    </b>
+    <br><br>
+
+    How it works internally: <br><br>
+
+    JS looks at the array arr. <br><br>
+
+    It takes the first element (10) → stores in value → runs loop body. <br><br>
+
+    Takes second element (20) → stores in value → runs loop body. <br><br>
+
+    Takes third element (30) → stores in value → runs loop body. <br><br>
+
+    Ends when no more elements are left. <br><br>
+
+
+    <script>
+        let numbers = [9, 3, 9, 8, 0, 8, 8, 2, 1, 7];
+
+        for (let number of numbers) {
+            console.log(number);
+        }
+
+        let colors = ["red", "green", "blue"];
+        for (let c of colors) {
+            console.log(c);
+        }
+
+
+        let e = [2, 3, 4, 5, , 1];
+        let sum = 0;
+        for (let adding of e) {
+            sum += adding;
+        }
+        console.log(sum);
+
+        /*
+        will print:
+                NaN
+                Why?
+                for…of does not skip holes; it yields undefined for every missing index.
+                undefined + number (or any other value) becomes NaN.
+                Once sum is NaN, every subsequent addition stays NaN.
+        */
+
+
+    </script>
+
+
+
+
+
+
+
+</body>
+
+</html>

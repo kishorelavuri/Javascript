@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <!-- common -->
+
+    <script>
+
+
+        // common approach
+
+        // Dot notation Accessing
+        /*    1. Dot Notation (Most Common)
+        
+        Syntax: object.key
+        
+        Use when the property name is a valid identifier (no spaces, no special chars, not starting with numbers).
+        */
+        // Syntax: object.key
+        let studentDetails = { name: 'kishore', email: 'email.com' };
+        console.log(studentDetails.name);
+        console.log(studentDetails.email);
+
+
+        //         2. Bracket Notation
+
+        // Syntax: object["key"] ---> quotes are mandatory
+
+        // Use when property names have spaces, special chars, or dynamic keys.
+
+        let shopNames = { "first Name": 'lavuri', roll_number: 22 };
+        console.log(shopNames["first Name"]);
+        console.log(shopNames['roll_number']);
+
+        //         3. Dynamic Property Access
+
+        // Property name stored in a variable.
+
+        let A = "rank";
+        let m = { name: 'kishore', rank: 1 };
+
+        console.log(m[A]);
+
+        // Destructuring (Modern & Clean)
+
+        // Extract values directly into variables.
+
+        let books = { tittle: "No one see", "No of Pages": 22 };
+
+        // Destructuring with renaming
+        let { tittle, ["No of Pages"]: pages } = books;
+
+        console.log(tittle);  // "No one see"
+        console.log(pages);   // 22
+
+
+
+        //         5. Optional Chaining (?.)
+
+        // Avoids errors when accessing nested properties that may not exist.
+
+        let userProfile = {
+            profile: { name: 'ramrfg', rollNumber: 2176 },
+            account: { branch: 'kphb', ifscCode: "23456sdf" }
+        };
+
+        console.log(userProfile.profile.n); // undefined
+        console.log(userProfile.profile?.rollNumber);
+        console.log(userProfile.account?.ifscCode)
+
+        /*
+        
+        That ? you’re seeing is part of Optional Chaining (?.) in JavaScript.
+
+🔹 Meaning of ?.
+
+It’s a safety operator that prevents errors when you try to access a property of something that might be null or undefined.
+
+Normally, if you try this
+
+console.log(userProfile.profile.name);
+
+✅ Works fine if profile exists.
+❌ Throws an error (Cannot read properties of undefined) if profile is missing.
+
+But with optional chaining:
+
+console.log(userProfile.profile?.name);
+
+👉 It says:
+
+If profile exists → give me name.
+
+If profile doesn’t exist → return undefined instead of crashing.
+
+let userProfile = { account: { branch: "kphb" } };
+
+// Without optional chaining (❌ error):
+console.log(userProfile.profile.name);  // Error! profile doesn't exist
+
+// With optional chaining (✅ safe):
+console.log(userProfile.profile?.name); // undefined
+
+🔑 Where we use it:
+
+Accessing nested objects safely.
+
+When data comes from API (sometimes properties are missing).
+
+To prevent runtime crashes.
+
+👉 In your code:
+
+console.log(userProfile.profile?.name);       // "ram"
+console.log(userProfile.profile?.rollNumber); // 2176
+console.log(userProfile.account?.ifscCode);   // "23456sdf"
+
+All work fine ✅ because those properties exist.
+If tomorrow profile or account was missing, you’d just get undefined (not an error).
+
+        
+        
+        
+        
+        */
+
+
+
+
+
+
+
+
+
+
+
+
+
+    </script>
+
+
+</body>
+
+</html>

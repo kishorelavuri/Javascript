@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        let user = { name: "kishore", country: "india", age: 22 };
+
+        for (let m in user) {
+            console.log(user[m]);
+        }
+
+        let profile = {
+            account: "Ram",
+            loginLocations: {
+                location1: {
+                    l11: 'main Road',
+                    l22: 'near pillar no 45'
+                },
+                location2: "kphb"
+            }
+        }
+
+        if (profile?.loginLocations?.location1?.l11 === 'main Road') {
+            console.log(profile?.loginLocations?.location1?.l11);
+        }
+        /*
+        for (const locKey in profile.loginLocations) {
+          if (profile.loginLocations[locKey] === 'hyderabad') {
+            console.log(`you are currently in ${profile.loginLocations[locKey]}`);
+          } else {
+            console.log('out of station');
+          }
+        }
+        */
+        for (let values in profile) {
+            for (let innerValues in profile[values]) {
+                for (let innerInnerValues in profile[values][innerValues]) {
+                    if (profile[values][innerValues][innerInnerValues] === 'main Road') {
+                        console.log(`you are currently on ${profile[values][innerValues][innerInnerValues]}`);
+                    }
+                }
+            }
+        }
+
+        // for keys
+        Object.keys(profile).forEach(keys => {
+            console.log(profile[keys]);
+        })
+
+
+        // for values
+
+        Object.values(profile).forEach(val => {
+            // console.log(val);
+        })
+
+        // ✅ 4. Object.entries() + for...of
+
+        // Object.entries(obj) gives an array of [key, value] pairs.
+
+        for (let [key, value] of Object.entries(profile)) {
+            //   console.log(`${key} → ${value}`);
+        }
+
+        // ✅ 6. Object.getOwnPropertyNames()
+
+        // Gets all properties (even non-enumerable).
+
+        Object.getOwnPropertyNames(profile).forEach(key => {
+            console.log(key, profile[key]);
+        });
+
+
+        /*
+        
+        Quick Summary:
+        
+        for...in → loop over keys.
+        
+        Object.keys(obj) → get keys as array.
+        
+        Object.values(obj) → get values as array.
+        
+        Object.entries(obj) → get [key, value] pairs.
+        
+        Use for...of or forEach with arrays returned.
+        
+        */
+
+
+    </script>
+</body>
+
+</html>

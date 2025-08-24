@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Object Creation</title>
+</head>
+
+<body>
+    🔹 What is an Object? <br><br>
+
+    An object is a collection of key–value pairs. <br><br>
+
+    Keys are also called properties. <br><br>
+
+    Values can be anything: numbers, strings, arrays, functions, or even another object. <br><br>
+    🔹 Example of an Object
+    <br><br>
+    <!-- 
+    
+    let person = {
+        name: "Kishore",
+        age: 22,
+        isStudent: true,
+        skills: ["SQL", "Java", "JS"],
+        greet: function () {
+            console.log("Hello, my name is " + this.name);
+        }
+    };
+
+        console.log(person.name);     // Kishore
+        console.log(person.skills);   // ["SQL", "Java", "JS"]
+        person.greet();               // Hello, my name is Kishore
+
+
+    -->
+
+
+    Ways to Create Objects <br><br><br>
+
+    <script>
+        // Object Literal (most common)
+
+        let car = { barnd: 'TATA', model: '21ccXtrem' };
+
+        // Using new Object()
+
+        let userDetails = new Object();
+        userDetails.name = 'kishore';
+        userDetails.email = 'kishorelavurissp@gmail.com'
+
+        // Constructor Function
+
+        function student(name, rollNumber) {
+            this.name = name;
+            this.rollNumber = rollNumber;
+        }
+
+        let s1 = new student('kishore', '21761A12A0')
+
+
+
+        // Class Syntax (ES6)
+
+        class Student {
+            constructor(name, age) {
+                this.name = name;
+                this.age = age;
+            }
+        }
+        let s2 = new Student("Kishore", 22);
+
+
+
+
+
+
+    </script>
+</body>
+
+</html>
